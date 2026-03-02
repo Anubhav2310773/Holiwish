@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holi Blast 2026 🎨</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+color:white;
+text-align:center;
+overflow-x:hidden;
+transition:0.5s;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+padding:25px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+input{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+font-size:15px;
+outline:none;
+}
+
+.error{
+color:#ff5252;
+font-size:14px;
+display:none;
+text-align:left;
+margin-top:-5px;
+margin-bottom:5px;
+}
+
+button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+transition:0.3s;
+}
+
+.primary{background:black;color:white;}
+.whatsapp{background:#25D366;color:white;}
+.copy{background:#00c853;color:white;}
+.create{background:#ff9800;color:white;}
+
+button:hover{transform:scale(1.05)}
+
+.linkbox{
+background:white;
+color:black;
+padding:10px;
+border-radius:10px;
+margin-top:10px;
+word-wrap:break-word;
+}
+
+.counter{
+margin-top:15px;
+font-size:14px;
+opacity:0.9;
+}
+
+.countdown{
+margin-top:10px;
+font-size:16px;
+font-weight:bold;
+}
+
+/* Premium Footer */
+.footer{
+margin-top:70px;
+padding:50px 20px;
+background:linear-gradient(135deg,#141e30,#243b55);
+border-top-left-radius:40px;
+border-top-right-radius:40px;
+}
+
+.footer img{
+width:120px;
+height:120px;
+border-radius:50%;
+border:4px solid #fff;
+box-shadow:0 0 25px rgba(255,255,255,0.7);
+margin-bottom:15px;
+object-fit:cover;
+}
+
+.footer a{
+display:inline-block;
+padding:12px 25px;
+border-radius:30px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+margin:8px 5px;
+}
+
+.insta{
+background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+}
+
+.telegram{
+background:#0088cc;
+}
+
+.footer p{
+margin:8px 0;
+opacity:0.85;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div id="main"></div>
+</div>
+
+<script>
+
+/* Random Background */
+const gradients=[
+"linear-gradient(135deg,#ff0080,#ff8c00,#40e0d0)",
+"linear-gradient(135deg,#ff4e50,#f9d423)",
+"linear-gradient(135deg,#3a1c71,#d76d77,#ffaf7b)",
+"linear-gradient(135deg,#00f260,#0575e6)",
+"linear-gradient(135deg,#f953c6,#b91d73)"
+];
+document.body.style.background=gradients[Math.floor(Math.random()*gradients.length)];
+
+/* Main Messages */
+const messages=[
+"🎉 Feeling festive? Hope Holi brings fun, positivity, and big smiles. 😄 Happy Holi, love! 💖",
+"💡 Let Holi's light guide you to happiness and colourful adventures. 🗺️ Wishing you joy! 🥰",
+"📣 Holi shoutout: may it colour your days with fun and brightness. 🎨 Happy Holi, champ! 🏆",
+"🌞 Hope this Holi fills you with light, laughter, and pure bliss. 😂😇 Celebrate like crazy! 🤩",
+"🕊️ Colours flying high—may Holi bring joy and positive vibes only. 🌈 Happy Holi! 🎊",
+"🎁 Wishing you a Holi packed with fun, sweets, and heartwarming moments. 🍬❤️ Stay lit! 🔥",
+"⚡ May Holi's energy boost your happiness and chase shadows away. 😃🌤️ Happy Holi, pal! 👬",
+"💦 Holi time! Splash colours, spread joy, embrace the light. 😄💡 Wishing you the best! ⭐",
+"🖌️ Let Holi colour your life with positivity, fun, and endless light. 👍🌟 Happy Holi hugs! 🤗"
+];
+
+const extraMessages=[
+"✨ May this festival of colours brighten every corner of your life and fill it with endless happiness. 🌈💫",
+"🌸 May your days stay colourful, your heart stay light, and your smile stay bright. 💖",
+"🌟 Let this Holi wash away worries and paint your life with success and love. 🎨",
+"🔥 Keep shining, keep smiling, and keep spreading colours of joy everywhere you go. 😎"
+];
+
+/* Visitor Counter */
+const visitors=Math.floor(Math.random()*5000)+4000;
+
+/* Countdown */
+function updateCountdown(){
+const holiDate=new Date("March 4, 2026 00:00:00").getTime();
+const now=new Date().getTime();
+const gap=holiDate-now;
+
+if(gap<=0){
+document.getElementById("countdown").innerHTML="🎉 Holi is Here!";
+return;
+}
+
+const d=Math.floor(gap/(1000*60*60*24));
+const h=Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+const m=Math.floor((gap%(1000*60*60))/(1000*60));
+const s=Math.floor((gap%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+`⏳ ${d}d ${h}h ${m}m ${s}s left`;
+}
+setInterval(updateCountdown,1000);
+
+/* URL Params */
+function getParams(){
+let p=new URLSearchParams(location.search);
+return{f:p.get("f"),t:p.get("t")}
+}
+
+/* Form Page */
+function showForm(){
+document.getElementById("main").innerHTML=`
+<div class="card">
+<h2>🎨 Create Your Holi Blast 💌</h2>
+
+<input type="text" id="from" placeholder="Your Name">
+<div class="error" id="errFrom">Please enter your name</div>
+
+<input type="text" id="to" placeholder="Receiver Name">
+<div class="error" id="errTo">Please enter receiver name</div>
+
+<button class="primary" onclick="generate()">Generate Link</button>
+
+<div id="result"></div>
+
+<div class="counter">🔥 ${visitors} people created wishes today</div>
+<div class="countdown" id="countdown"></div>
+</div>
+
+${footer()}
+`;
+}
+
+/* Generate */
+function generate(){
+let f=document.getElementById("from").value.trim();
+let t=document.getElementById("to").value.trim();
+let valid=true;
+
+if(!f){document.getElementById("errFrom").style.display="block";valid=false;}
+else{document.getElementById("errFrom").style.display="none";}
+
+if(!t){document.getElementById("errTo").style.display="block";valid=false;}
+else{document.getElementById("errTo").style.display="none";}
+
+if(!valid)return;
+
+let link=location.origin+location.pathname+`?f=${encodeURIComponent(f)}&t=${encodeURIComponent(t)}`;
+
+let text=`🌈 ${t}, you received a Holi Blast from ${f}! 🎨 Open now 👉 ${link}`;
+
+document.getElementById("result").innerHTML=`
+<div class="linkbox">${link}</div>
+<button class="copy" onclick="navigator.clipboard.writeText('${link}')">Copy Link</button>
+<a href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank">
+<button class="whatsapp">Send to WhatsApp</button>
+</a>
+`;
+}
+
+/* Wish Page */
+function showWish(d){
+let msg=messages[Math.floor(Math.random()*messages.length)];
+let extra=extraMessages[Math.floor(Math.random()*extraMessages.length)];
+
+document.getElementById("main").innerHTML=`
+<div class="card">
+<h2>💌 Special Holi Message</h2>
+
+<div style="font-size:20px;margin-top:15px;">
+<strong>${d.f}</strong> says to <strong>${d.t}</strong> — <br><br>
+${msg}
+<br><br>
+<div style="font-size:16px;opacity:0.9;">
+${extra}
+</div>
+</div>
+
+<button class="create" onclick="location.href=location.pathname">
+Create Your Own Wish
+</button>
+
+<div class="countdown" id="countdown"></div>
+</div>
+
+${footer()}
+`;
+}
+
+/* Footer */
+function footer(){
+return`
+<div class="footer">
+
+<img src="https://i.ibb.co/8g10Nt3C/Whats-App-Image-2026-01-29-at-12-58-00-PM.jpg" loading="lazy">
+
+<h2>Anubhav Labs</h2>
+
+<p>Web Development • Social Media Management • Digital Marketing Ideas</p>
+
+<a href="https://www.instagram.com/anubhavlabs" target="_blank" class="insta">
+📸 Follow on Instagram
+</a>
+
+<a href="https://t.me/Anubhavlabs" target="_blank" class="telegram">
+📢 Join Telegram
+</a>
+
+<p>📩 anubhavworks1@gmail.com</p>
+<p>Bareilly, Uttar Pradesh, India 🇮🇳</p>
+
+</div>
+`;
+}
+
+/* Load */
+let data=getParams();
+if(data.f && data.t){
+showWish(data);
+}else{
+showForm();
+}
+updateCountdown();
+
+</script>
+
+</body>
+</html>
